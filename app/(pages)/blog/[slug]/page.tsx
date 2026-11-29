@@ -81,7 +81,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={post.image}
-              alt={post.title}
+              alt={
+                post.slug === "lost-bank-account-after-death"
+                  ? "How to Find a Lost Bank Account After Someone Dies — Estate Resolve"
+                  : post.title
+              }
               className="mb-10 aspect-[16/9] w-full object-cover"
             />
           ) : null}
