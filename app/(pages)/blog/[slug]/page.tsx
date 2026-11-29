@@ -83,12 +83,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               src={post.image}
               alt={
                 post.slug === "lost-bank-account-after-death" ||
-                post.slug === "documents-for-deceased-estate-search"
+                post.slug === "documents-for-deceased-estate-search" ||
+                post.slug === "premium-bonds-when-someone-dies"
                   ? `${post.title} — Estate Resolve`
                   : post.title
               }
               className={
-                post.slug === "documents-for-deceased-estate-search"
+                post.slug === "documents-for-deceased-estate-search" ||
+                post.slug === "premium-bonds-when-someone-dies"
                   ? "mb-10 aspect-[16/9] w-full object-contain"
                   : "mb-10 aspect-[16/9] w-full object-cover"
               }
@@ -97,7 +99,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div
             className={
               post.slug === "lost-bank-account-after-death" ||
-              post.slug === "documents-for-deceased-estate-search"
+              post.slug === "documents-for-deceased-estate-search" ||
+              post.slug === "premium-bonds-when-someone-dies"
                 ? "article-content estate-search-cta"
                 : "article-content"
             }
