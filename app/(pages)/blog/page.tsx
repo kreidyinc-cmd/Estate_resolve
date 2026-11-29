@@ -49,7 +49,8 @@ export default function BlogPage() {
                       className={`mb-5 w-full overflow-hidden bg-brand-ivory ${
                         post.slug === "lost-bank-account-after-death" ||
                         post.slug === "documents-for-deceased-estate-search" ||
-                        post.slug === "premium-bonds-when-someone-dies"
+                        post.slug === "premium-bonds-when-someone-dies" ||
+                        post.slug === "what-happens-during-deceased-estate-asset-search"
                           ? "aspect-[16/9]"
                           : "aspect-[16/10]"
                       }`}
@@ -60,14 +61,16 @@ export default function BlogPage() {
                         alt={
                           post.slug === "lost-bank-account-after-death" ||
                           post.slug === "documents-for-deceased-estate-search" ||
-                          post.slug === "premium-bonds-when-someone-dies"
+                          post.slug === "premium-bonds-when-someone-dies" ||
+                          post.slug === "what-happens-during-deceased-estate-asset-search"
                             ? `${post.title} — Estate Resolve`
                             : post.title
                         }
                         className={`h-full w-full ${
                           post.slug === "lost-bank-account-after-death" ||
                           post.slug === "documents-for-deceased-estate-search" ||
-                          post.slug === "premium-bonds-when-someone-dies"
+                          post.slug === "premium-bonds-when-someone-dies" ||
+                          post.slug === "what-happens-during-deceased-estate-asset-search"
                             ? "object-contain"
                             : "object-cover"
                         }`}
