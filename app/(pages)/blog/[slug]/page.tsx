@@ -84,13 +84,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               alt={
                 post.slug === "lost-bank-account-after-death" ||
                 post.slug === "documents-for-deceased-estate-search" ||
-                post.slug === "premium-bonds-when-someone-dies"
+                post.slug === "premium-bonds-when-someone-dies" ||
+                post.slug === "what-happens-during-deceased-estate-asset-search"
                   ? `${post.title} — Estate Resolve`
                   : post.title
               }
               className={
                 post.slug === "documents-for-deceased-estate-search" ||
-                post.slug === "premium-bonds-when-someone-dies"
+                post.slug === "premium-bonds-when-someone-dies" ||
+                post.slug === "what-happens-during-deceased-estate-asset-search"
                   ? "mb-10 aspect-[16/9] w-full object-contain"
                   : "mb-10 aspect-[16/9] w-full object-cover"
               }
@@ -100,7 +102,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             className={
               post.slug === "lost-bank-account-after-death" ||
               post.slug === "documents-for-deceased-estate-search" ||
-              post.slug === "premium-bonds-when-someone-dies"
+              post.slug === "premium-bonds-when-someone-dies" ||
+              post.slug === "what-happens-during-deceased-estate-asset-search"
                 ? "article-content estate-search-cta"
                 : "article-content"
             }
