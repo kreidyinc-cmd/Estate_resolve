@@ -82,16 +82,22 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <img
               src={post.image}
               alt={
-                post.slug === "lost-bank-account-after-death"
-                  ? "How to Find a Lost Bank Account After Someone Dies — Estate Resolve"
+                post.slug === "lost-bank-account-after-death" ||
+                post.slug === "documents-for-deceased-estate-search"
+                  ? `${post.title} — Estate Resolve`
                   : post.title
               }
-              className="mb-10 aspect-[16/9] w-full object-cover"
+              className={
+                post.slug === "documents-for-deceased-estate-search"
+                  ? "mb-10 aspect-[16/9] w-full object-contain"
+                  : "mb-10 aspect-[16/9] w-full object-cover"
+              }
             />
           ) : null}
           <div
             className={
-              post.slug === "lost-bank-account-after-death"
+              post.slug === "lost-bank-account-after-death" ||
+              post.slug === "documents-for-deceased-estate-search"
                 ? "article-content estate-search-cta"
                 : "article-content"
             }

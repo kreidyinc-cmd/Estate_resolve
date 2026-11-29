@@ -47,7 +47,8 @@ export default function BlogPage() {
                   {post.image ? (
                     <div
                       className={`mb-5 w-full overflow-hidden bg-brand-ivory ${
-                        post.slug === "lost-bank-account-after-death"
+                        post.slug === "lost-bank-account-after-death" ||
+                        post.slug === "documents-for-deceased-estate-search"
                           ? "aspect-[16/9]"
                           : "aspect-[16/10]"
                       }`}
@@ -56,12 +57,14 @@ export default function BlogPage() {
                       <img
                         src={post.image}
                         alt={
-                          post.slug === "lost-bank-account-after-death"
-                            ? "How to Find a Lost Bank Account After Someone Dies — Estate Resolve"
+                          post.slug === "lost-bank-account-after-death" ||
+                          post.slug === "documents-for-deceased-estate-search"
+                            ? `${post.title} — Estate Resolve`
                             : post.title
                         }
                         className={`h-full w-full ${
-                          post.slug === "lost-bank-account-after-death"
+                          post.slug === "lost-bank-account-after-death" ||
+                          post.slug === "documents-for-deceased-estate-search"
                             ? "object-contain"
                             : "object-cover"
                         }`}
