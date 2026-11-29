@@ -45,12 +45,26 @@ export default function BlogPage() {
                   className="group flex flex-col border border-brand-border bg-white p-8 hover:border-brand-gold hover:bg-brand-ivory"
                 >
                   {post.image ? (
-                    <div className="mb-5 aspect-[16/10] w-full overflow-hidden bg-brand-ivory">
+                    <div
+                      className={`mb-5 w-full overflow-hidden bg-brand-ivory ${
+                        post.slug === "lost-bank-account-after-death"
+                          ? "aspect-[16/9]"
+                          : "aspect-[16/10]"
+                      }`}
+                    >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={post.image}
-                        alt={post.title}
-                        className="h-full w-full object-cover"
+                        alt={
+                          post.slug === "lost-bank-account-after-death"
+                            ? "How to Find a Lost Bank Account After Someone Dies — Estate Resolve"
+                            : post.title
+                        }
+                        className={`h-full w-full ${
+                          post.slug === "lost-bank-account-after-death"
+                            ? "object-contain"
+                            : "object-cover"
+                        }`}
                       />
                     </div>
                   ) : null}
