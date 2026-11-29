@@ -90,7 +90,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             />
           ) : null}
           <div
-            className="article-content"
+            className={
+              post.slug === "lost-bank-account-after-death"
+                ? "article-content estate-search-cta"
+                : "article-content"
+            }
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
         </div>

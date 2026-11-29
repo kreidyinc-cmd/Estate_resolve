@@ -227,6 +227,36 @@ button {
   color: var(--estate-navy);
 }
 
+.article-content.estate-search-cta a[href="/start-a-case"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 0.875rem 1.5rem;
+  border: 1px solid var(--estate-gold);
+  background: var(--estate-gold);
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: normal;
+}
+
+.article-content.estate-search-cta a[href="/start-a-case"]:hover {
+  background: var(--estate-gold-light);
+  color: var(--estate-navy);
+}
+
+.article-content.estate-search-cta a[href="/start-a-case"]:focus-visible {
+  outline: 3px solid var(--estate-navy);
+  outline-offset: 3px;
+}
+
 .article-content ul,
 .article-content ol {
   padding-left: 1.25rem;
