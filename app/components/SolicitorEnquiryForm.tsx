@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { TurnstileWidget, type TurnstileWidgetHandle } from "@/app/components/TurnstileWidget";
 import {
   solicitorEnquiryFormSchema,
   type SolicitorEnquiryFormData,
@@ -26,6 +27,9 @@ const enquiryTypes = [
 const contactMethods = ["Email", "Telephone"] as const;
 
 export function SolicitorEnquiryForm() {
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
+  const submittingRef = useRef(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -40,6 +44,8 @@ export function SolicitorEnquiryForm() {
   });
 
   async function onSubmit(values: SolicitorEnquiryFormData) {
+    if (submittingRef.current || isSubmitted || !turnstileToken) return;
+    submittingRef.current = true;
     setIsSubmitting(true);
     setErrorMessage(null);
     setIsSubmitted(false);
@@ -50,7 +56,7 @@ export function SolicitorEnquiryForm() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, turnstileToken }),
       });
 
       const payload = (await response.json()) as {
@@ -66,6 +72,7 @@ export function SolicitorEnquiryForm() {
       }
 
       reset();
+      turnstileRef.current?.reset();
       setIsSubmitted(true);
       trackGoogleEvent("generate_lead", {
         event_category: "engagement",
@@ -73,18 +80,20 @@ export function SolicitorEnquiryForm() {
         send_to: getGoogleAdsSendTo(googleConversionLabels.solicitor),
       });
     } catch (error) {
+      turnstileRef.current?.reset();
       setErrorMessage(
         error instanceof Error
           ? error.message
           : "We could not send your professional enquiry right now. Please try again.",
       );
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   }
 
   return (
-    <form className="space-y-5" noValidate onSubmit={handleSubmit(onSubmit)}>
+    <form className="space-y-5" noValidate onSubmit={(event) => void handleSubmit(onSubmit)(event)}>
       <div className="grid gap-5 md:grid-cols-2">
         <div>
           <label
@@ -256,8 +265,10 @@ export function SolicitorEnquiryForm() {
         ) : null}
       </div>
 
+      <TurnstileWidget ref={turnstileRef} action="solicitor_enquiry" onTokenChange={setTurnstileToken} />
+
       {errorMessage ? (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {errorMessage}
         </div>
       ) : null}
@@ -271,7 +282,7 @@ export function SolicitorEnquiryForm() {
 
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={isSubmitting || isSubmitted || !turnstileToken}
         className="inline-flex items-center justify-center border border-brand-gold bg-brand-gold px-8 py-4 text-sm font-semibold uppercase tracking-[0.14em] text-white hover:bg-brand-gold-light hover:text-brand-navy disabled:cursor-not-allowed disabled:opacity-70"
       >
         {isSubmitting ? "Sending..." : "Start a Professional Enquiry"}

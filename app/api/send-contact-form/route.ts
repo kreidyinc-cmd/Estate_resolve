@@ -5,6 +5,7 @@ import {
 } from "@/app/lib/email-templates";
 import { contactFormSchema } from "@/app/lib/validation";
 import { getAdminAddress, sendEmail } from "@/app/lib/email";
+import { verifyTurnstileToken } from "@/app/lib/turnstile";
 
 function isObviousLinkSpam(message: string) {
   // This is a plain-text enquiry form. Repeated link markup is a common
@@ -70,6 +71,17 @@ export async function POST(request: Request) {
 
     if (isObviousLinkSpam(submission.message)) {
       return rejectContactSubmission();
+    }
+
+    const verification = await verifyTurnstileToken(
+      (payload as Record<string, unknown>).turnstileToken,
+      "contact",
+    );
+    if (!verification.ok) {
+      return NextResponse.json(
+        { message: "Security verification failed. Please try again.", success: false },
+        { status: verification.status },
+      );
     }
 
     await Promise.all([

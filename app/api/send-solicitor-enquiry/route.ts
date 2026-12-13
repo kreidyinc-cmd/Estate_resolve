@@ -5,6 +5,7 @@ import {
 } from "@/app/lib/email-templates";
 import { getAdminAddress, sendEmail } from "@/app/lib/email";
 import { solicitorEnquiryFormSchema } from "@/app/lib/validation";
+import { verifyTurnstileToken } from "@/app/lib/turnstile";
 
 export async function POST(request: Request) {
   try {
@@ -22,6 +23,19 @@ export async function POST(request: Request) {
     }
 
     const submission = parsed.data;
+
+    const verification = await verifyTurnstileToken(
+      payload && typeof payload === "object" && !Array.isArray(payload)
+        ? (payload as Record<string, unknown>).turnstileToken
+        : undefined,
+      "solicitor_enquiry",
+    );
+    if (!verification.ok) {
+      return NextResponse.json(
+        { message: "Security verification failed. Please try again.", success: false },
+        { status: verification.status },
+      );
+    }
 
     await Promise.all([
       sendEmail({
