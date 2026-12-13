@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { TurnstileWidget, type TurnstileWidgetHandle } from "@/app/components/TurnstileWidget";
 import {
   contactFormSchema,
   type ContactFormData,
@@ -15,7 +16,11 @@ const inputClassName =
 export function ContactForm() {
   const router = useRouter();
   const websiteRef = useRef<HTMLInputElement>(null);
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
+  const submittingRef = useRef(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const {
@@ -28,6 +33,8 @@ export function ContactForm() {
   });
 
   async function onSubmit(values: ContactFormData) {
+    if (submittingRef.current || isSubmitted || !turnstileToken) return;
+    submittingRef.current = true;
     setIsSubmitting(true);
     setErrorMessage(null);
 
@@ -38,7 +45,7 @@ export function ContactForm() {
           "Content-Type": "application/json",
         },
         // Read this separately: the form resolver strips fields outside its schema.
-        body: JSON.stringify({ ...values, website: websiteRef.current?.value ?? "" }),
+        body: JSON.stringify({ ...values, website: websiteRef.current?.value ?? "", turnstileToken }),
       });
 
       const payload = (await response.json()) as {
@@ -54,14 +61,17 @@ export function ContactForm() {
       }
 
       reset();
+      setIsSubmitted(true);
       router.push("/thank-you/contact");
     } catch (error) {
+      turnstileRef.current?.reset();
       setErrorMessage(
         error instanceof Error
           ? error.message
           : "We could not send your message right now. Please try again.",
       );
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   }
@@ -133,6 +143,8 @@ export function ContactForm() {
         ) : null}
       </div>
 
+      <TurnstileWidget ref={turnstileRef} action="contact" onTokenChange={setTurnstileToken} />
+
       {errorMessage ? (
         <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {errorMessage}
@@ -141,7 +153,7 @@ export function ContactForm() {
 
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={isSubmitting || isSubmitted || !turnstileToken}
         className="inline-flex items-center justify-center border border-brand-gold bg-brand-gold px-8 py-4 text-sm font-semibold uppercase tracking-[0.14em] text-white hover:bg-brand-gold-light hover:text-brand-navy disabled:cursor-not-allowed disabled:opacity-70"
       >
         {isSubmitting ? "Sending..." : "Send message"}

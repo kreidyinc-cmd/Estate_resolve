@@ -15,7 +15,11 @@ const validEnquiry = {
   message:
     "I am the executor of my father's estate. Can you help trace his savings and explain which documents you need?",
   website: "",
+  turnstileToken: "XXXX.DUMMY.TOKEN.XXXX",
 };
+
+process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "1x00000000000000000000AA";
+process.env.TURNSTILE_SECRET_KEY = "1x0000000000000000000000000000000AA";
 
 // Exercise the real route, schema and email templates. Only the email transport
 // is replaced, so these tests cannot contact SMTP or send real enquiries.
@@ -45,7 +49,11 @@ function loadContactRoute() {
       exports: loadedModule.exports,
       process,
       URL,
+      URLSearchParams,
+      AbortSignal,
+      fetch: async () => ({ ok: true, json: async () => ({ success: true, hostname: "www.estateresolve.co.uk", action: "contact" }) }),
       require(specifier) {
+        if (specifier === "server-only") return {};
         if (specifier === "@/app/lib/email") return fakeEmail;
         if (specifier.startsWith("@/")) return load(specifier.slice(2) + ".ts");
         return require(specifier);
