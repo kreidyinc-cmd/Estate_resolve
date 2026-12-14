@@ -42,7 +42,7 @@ If beneficiaries have already been paid, update the estate accounts and check ho
 
 One forgotten asset may point to gaps in the deceased's records. Review statements and correspondence for other accounts, investments, pensions or liabilities, and follow up with known providers. Our [guide to finding a deceased person's assets](/blog/find-assets-deceased-person) sets out a practical starting sequence for executors.
 
-You can make enquiries yourself and contact known providers directly. A professional search is optional, and no search can guarantee that every asset will be found. If several leads remain unresolved, you can compare the [estate-search services](/services) and [pricing](/pricing) to decide whether assistance would be useful for this estate.
+You can make enquiries yourself and contact known providers directly. A professional search is optional, and no search can guarantee that every asset will be found. If several leads remain unresolved, you can compare [professional estate asset search services](/services) and [pricing](/pricing) to decide whether assistance would be useful for this estate.
 
 ## Need help with the remaining search?
 

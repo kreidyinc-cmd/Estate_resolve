@@ -10,7 +10,7 @@ import { homeStructuredData } from "@/app/lib/structured-data";
 
 export const metadata = buildMetadata({
   description:
-    "Professional estate financial search services for families, solicitors, and executors who need clarity after a bereavement.",
+    "Professional financial asset searches for deceased estates, with documented enquiries and reports for executors, families and solicitors.",
   path: "/",
 });
 

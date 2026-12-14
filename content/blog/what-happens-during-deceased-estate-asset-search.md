@@ -15,7 +15,7 @@ A deceased estate asset search is a set of enquiries made to identify financial 
 
 ## Agree what needs to be checked
 
-List confirmed assets separately from possible leads. A known account awaiting a valuation calls for a different enquiry from a suspected account with no reference number. Provide relevant former names or addresses and say which institutions have already been contacted. At Estate Resolve, check the service selected to see whether it also covers liability enquiries.
+List confirmed assets separately from possible leads. A known account awaiting a valuation calls for a different enquiry from a suspected account with no reference number. Provide relevant former names or addresses and say which institutions have already been contacted. Compare our [probate asset search services](/services) to see which service covers the enquiries you need, including whether liability checks are included.
 
 ## Follow the enquiries through
 

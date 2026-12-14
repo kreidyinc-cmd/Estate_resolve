@@ -7,9 +7,9 @@ import { buildMetadata } from "@/app/lib/seo";
 const authorityFormHref = "/documents/estate-resolve-authority-to-act-form.pdf";
 
 export const metadata = buildMetadata({
-  title: "How It Works",
+  title: "How a Deceased Estate Asset Search Works",
   description:
-    "Understand the Estate Resolve process from instruction and authority checks through to the final report.",
+    "See how a deceased estate asset search works, from authority and scope checks to provider enquiries, reporting and next steps.",
   path: "/how-it-works",
 });
 
@@ -26,23 +26,24 @@ export default function HowItWorksPage() {
       <main id="main-content" className="flex-1">
         <PageHero
           eyebrow="The Process"
-          title="Managing a loved one's estate is never easy. Our aim is to help reduce uncertainty, simplify the search for financial assets, and make the estate administration process as smooth and manageable as possible."
-          description="Our process is designed to bring structure, transparency, and consistency to the search phase through the use of technology-enabled workflows, systematic data analysis, and professionally governed procedures from initial instruction through to final reporting."
-          titleClassName="mt-5 max-w-3xl text-lg leading-8 text-white/66"
-          descriptionClassName="mt-5 max-w-3xl text-lg leading-8 text-white/66"
+          title="How a Deceased Estate Asset Search Works"
+          description="From an initial instruction and authority review to relevant financial enquiries and a written findings report, our process helps you track what has been checked and what may need follow-up."
         />
 
         <section className="py-20">
           <div className="site-container grid gap-14 lg:grid-cols-[1fr_0.82fr] lg:items-start">
             <div>
               <div className="section-label">What to Expect</div>
-              <h2 className="mt-5 max-w-3xl text-[1.03rem] leading-8 text-brand-slate">
+              <h2 className="mt-5 max-w-3xl font-serif text-3xl font-semibold text-brand-navy">
+                Authority and documents before an estate search
+              </h2>
+              <p className="mt-5 max-w-3xl text-[1.03rem] leading-8 text-brand-slate">
                 Estate Resolve may only undertake enquiries where authorised by
                 the executor named in the will, the person entitled to
                 administer the estate, or a solicitor acting on their behalf.
                 Please download and sign the Authority to Act form before
                 submitting your instructions.
-              </h2>
+              </p>
               <a
                 href={authorityFormHref}
                 download
