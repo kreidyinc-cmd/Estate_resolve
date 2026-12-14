@@ -5,7 +5,7 @@ import { buildMetadata } from "@/app/lib/seo";
 export const metadata = buildMetadata({
   title: "Personal Asset Search UK for Lost Financial Assets",
   description:
-    "Discuss a UK personal asset search for forgotten bank accounts, savings, investments or pensions. Learn who can enquire, what a search may cover and its limits.",
+    "Explore a UK asset search for living individuals seeking financial assets in their own name, or for an authorised representative acting on their behalf.",
   path: "/personal-asset-search",
 });
 
@@ -127,10 +127,10 @@ export default function PersonalAssetSearchPage() {
         description={
           <>
             <p>
-              Estate Resolve helps living individuals and properly authorised
-              representatives investigate potentially forgotten bank accounts,
-              savings, investments and pensions within an agreed personal-search
-              scope.
+              This service helps living individuals investigate potentially
+              forgotten bank accounts, savings, investments and pensions held
+              in their own name. A properly authorised representative may also
+              enquire on behalf of a living person within an agreed scope.
             </p>
             <p>
               Structured enquiries and a written report can help you understand
@@ -193,8 +193,8 @@ export default function PersonalAssetSearchPage() {
                 affairs of another living person without proper authority.
               </p>
               <p className="mt-4 text-base leading-7 text-brand-slate">
-                This page is for living individuals. If you are dealing with
-                someone who has died, see our{" "}
+                This page concerns assets of living people. For a search of a
+                deceased person&apos;s estate, see our{" "}
                 <Link href="/services" className={textLinkClassName}>
                   deceased estate asset-search services
                 </Link>

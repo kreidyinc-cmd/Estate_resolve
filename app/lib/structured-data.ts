@@ -110,10 +110,10 @@ export function servicesStructuredData(): JsonLdGraph {
     {
       "@type": "Service",
       "@id": new URL("#service", pageUrl).toString(),
-      name: "Financial Asset Searches for Deceased Estates",
+      name: "Financial Asset Search for Deceased Estates in the UK",
       serviceType: "Deceased estate financial asset search",
       description:
-        "Estate Resolve helps authorised executors, administrators and professional representatives make structured enquiries about financial assets that may need to be considered when administering an estate.",
+        "Structured financial asset enquiries for deceased estates, helping authorised executors, administrators and solicitors investigate possible accounts, policies and other financial relationships.",
       url: pageUrl,
       provider: organizationReference,
       areaServed: config.contact.serviceArea

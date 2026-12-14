@@ -164,7 +164,7 @@ Professional assistance may be useful when records are incomplete, there are sev
 
 Before instructing a search, ask what it covers, what it excludes, what authority is needed and how possible matches or unanswered enquiries will be reported. A provider contact, possible match and confirmed holding are different outcomes. A search cannot guarantee complete discovery or replace ownership checks, valuations or legal advice.
 
-Estate Resolve's [deceased estate search services](/services) explain the available scope and limitations. Review [how the process works](/how-it-works) and the [current service options and pricing](/pricing) before deciding whether assistance fits the estate. Confirm any liability or overseas enquiries specifically rather than assuming they are included.
+Estate Resolve's [financial asset searches for deceased estates](/services) explain the available scope and limitations. Review [how the process works](/how-it-works) and the [current service options and pricing](/pricing) before deciding whether assistance fits the estate. Confirm any liability or overseas enquiries specifically rather than assuming they are included.
 
 ## Frequently asked questions
 

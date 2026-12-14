@@ -4,26 +4,24 @@ import { config } from "@/app/lib/config";
 import { processSteps } from "@/app/lib/site-data";
 
 export function HeroSection() {
-  const turnaroundValue = config.timeline.standardTurnaround.split(" ")[0];
-
   return (
     <section className="hero-shell min-h-screen pt-[72px] text-white">
       <div className="site-container relative z-10 grid min-h-[calc(100vh-72px)] items-center gap-14 py-16 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-20">
         <div className="animate-fade-up">
           <div className="section-label">Estate Financial Resolution</div>
           <h1 className="mt-6 max-w-3xl font-serif text-[clamp(2.7rem,6vw,4.6rem)] leading-[1.08] font-semibold text-white">
-            Locating Hidden Assets
+            Estate Asset Searches
             <br />
             After a Loved One
             <br />
             <em className="font-medium italic text-brand-gold-light">
-              Has Passed
+              Has Died
             </em>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-white/68 md:text-[1.15rem]">
-            We combine discreet, professional enquiries with advanced
-            technology and data-led analysis to trace bank accounts and
-            investment assets.
+            We provide professional financial asset searches for deceased
+            estates, helping executors and solicitors investigate possible
+            accounts, pensions, policies and investments.
           </p>
 
           <div className="mt-7 max-w-2xl border-l-2 border-brand-gold bg-white/6 px-5 py-5">
@@ -31,8 +29,8 @@ export function HeroSection() {
               UK estate asset searches from £175 total fee
             </p>
             <p className="mt-2 max-w-xl text-sm leading-7 text-white/64">
-              Search hundreds of financial institutions and receive a clear,
-              probate-ready report. No commission is charged on assets located.
+              Receive a written report of findings and outstanding enquiries
+              within the agreed scope. No commission is charged on assets located.
             </p>
             <Link
               href="/pricing"
@@ -45,7 +43,7 @@ export function HeroSection() {
 
           <div className="mt-6 grid max-w-2xl gap-3 sm:grid-cols-2">
             <Link
-              href="/pricing"
+              href="/services"
               className="border border-white/18 bg-white/5 px-5 py-4 text-sm font-semibold text-white hover:border-brand-gold-light hover:text-brand-gold-light"
             >
               Deceased Estate Asset Search
@@ -74,13 +72,13 @@ export function HeroSection() {
             </Link>
           </div>
 
-          <div className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-white/14 pt-8">
-            <div>
-              <p className="font-serif text-3xl font-semibold text-white">
-                {turnaroundValue}
+          <div className="mt-12 grid max-w-xl gap-6 border-t border-white/14 pt-8 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <p className="font-serif text-2xl font-semibold text-white">
+                Initial report target
               </p>
-              <p className="mt-2 text-xs uppercase tracking-[0.16em] text-white/46">
-                Day Turnaround
+              <p className="mt-2 text-sm leading-6 text-white/70">
+                {config.timeline.initialReport}
               </p>
             </div>
             <div>
