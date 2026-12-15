@@ -139,15 +139,24 @@ export function blogPostStructuredData(post: BlogPostSummary): JsonLdGraph {
   const pageUrl = absoluteHttpUrl(post.seo?.canonical) || routeUrl;
   const image = absoluteHttpUrl(post.image);
   const datePublished = publicationDate(post.date);
+  const isBankAccountGuide = post.slug === "bank-account-when-someone-dies";
+  const dateModified =
+    isBankAccountGuide && post.updated
+      ? publicationDate(post.updated)
+      : undefined;
 
   return graph(
     {
       "@type": "BlogPosting",
       "@id": new URL("#blogposting", pageUrl).toString(),
       headline: post.title,
+      ...(isBankAccountGuide
+        ? { description: post.seo?.description || post.excerpt }
+        : {}),
       url: pageUrl,
       mainEntityOfPage: pageUrl,
       ...(datePublished ? { datePublished } : {}),
+      ...(dateModified ? { dateModified } : {}),
       ...(image ? { image } : {}),
       publisher: organizationReference,
       inLanguage: "en-GB",

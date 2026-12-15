@@ -3,6 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import { remark } from "remark";
 import remarkHtml from "remark-html";
+import type { Root } from "mdast";
 
 const BLOG_DIRECTORY = path.join(process.cwd(), "content", "blog");
 
@@ -51,6 +52,36 @@ function readFrontmatter(fileName: string) {
 }
 
 const WORDS_PER_MINUTE = 200;
+const BANK_ACCOUNT_GUIDE_SLUG = "bank-account-when-someone-dies";
+
+// The HTML sanitizer prefixes heading IDs with "user-content-" to avoid DOM clobbering.
+// Apply anchors only to this guide so its in-article navigation remains stable.
+function bankAccountGuideHeadingIds() {
+  return (tree: Root) => {
+    const counts = new Map<string, number>();
+
+    for (const node of tree.children) {
+      if (node.type !== "heading") continue;
+
+      const label = node.children
+        .map((child) => ("value" in child ? String(child.value) : ""))
+        .join("");
+      const base = label
+        .normalize("NFKD")
+        .toLowerCase()
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/['’]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      if (!base) continue;
+
+      const count = counts.get(base) || 0;
+      counts.set(base, count + 1);
+      node.data ??= {};
+      node.data.hProperties = { id: count ? `${base}-${count + 1}` : base };
+    }
+  };
+}
 
 function estimateReadingTimeMinutes(content: string): number {
   const wordCount = content.trim().split(/\s+/).filter(Boolean).length;
@@ -85,7 +116,11 @@ export async function getBlogPostBySlug(
 
   const { frontmatter, content, slug: resolvedSlug } =
     readFrontmatter(fileName);
-  const processedContent = await remark().use(remarkHtml).process(content);
+  const processor = remark();
+  if (resolvedSlug === BANK_ACCOUNT_GUIDE_SLUG) {
+    processor.use(bankAccountGuideHeadingIds);
+  }
+  const processedContent = await processor.use(remarkHtml).process(content);
 
   return {
     ...frontmatter,

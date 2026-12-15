@@ -1,21 +1,34 @@
 ---
-title: What Happens to a Bank Account When Someone Dies?
+title: What Happens to a Bank Account When Someone Dies in the UK?
 date: 2026-09-15T21:24:00.000+02:00
-# Substantial guide revision recorded in Git commit fbd5cfc (SEO-04).
-updated: "2026-11-13T02:21:32+05:00"
+updated: "2026-12-15"
 image: /uploads/chatgpt-image-sep-16-2026-08_56_38-am.png
 excerpt: Learn what happens to sole and joint bank accounts after death in the UK,
   when probate may be needed and how to trace missing accounts.
 seo:
-  title: "What Happens to a Bank Account When Someone Dies?"
-  description: Learn what happens to sole and joint bank accounts after death in
-    the UK, when probate may be needed and how to trace missing accounts.
+  title: "What Happens to a Bank Account When Someone Dies in the UK?"
+  description: Find out when UK bank accounts are frozen after death, how sole and
+    joint accounts are handled, when probate is needed and how executors can
+    trace missing accounts.
   slug: bank-account-when-someone-dies
   og_image: ""
 ---
-When a UK bank is told that an account holder has died, it will usually freeze withdrawals from accounts in that person's sole name. A surviving joint holder can generally continue using a joint account, although ownership needs particular care in Scotland. Probate is not always required to release bank funds: each institution sets its own requirements. MoneyHelper explains the difference between individual and joint accounts, and GOV.UK explains when probate may be needed.
+When a UK bank learns that an account holder has died, it will usually restrict withdrawals from accounts in that person's sole name. A surviving joint holder can generally continue using a joint account, but access does not always settle who owns the money, particularly in Scotland. A bank may release sole-account funds without a grant in some circumstances; it decides what authority and documents it needs. England and Wales use probate or letters of administration where a grant is required, Scotland uses confirmation, and Northern Ireland has its own probate process. Being next of kin alone does not give someone permission to withdraw estate money.
 
 If you are dealing with the estate, start by locating the will and account records, contacting each known bank's bereavement team, and identifying essential payments that might be interrupted. Ask what evidence the bank needs, whether it can pay a funeral invoice, and how to obtain balances at the date of death. Keep a record of each enquiry and response.
+
+## In this guide
+
+- [What happens when a bank is notified](#user-content-what-happens-when-a-bank-is-notified-of-a-death)
+- [Sole and joint accounts](#user-content-sole-versus-joint-bank-accounts-after-death)
+- [Who can deal with the account](#user-content-who-can-access-or-close-a-deceased-persons-bank-account)
+- [Probate and bank documents](#user-content-does-a-bank-always-require-probate)
+- [Closing a sole account](#user-content-how-do-you-close-a-deceased-persons-bank-account)
+- [Funeral and Inheritance Tax payments](#user-content-can-funeral-expenses-be-paid-before-probate)
+- [Regular payments and debts](#user-content-what-happens-to-standing-orders-and-direct-debits)
+- [Finding missing accounts](#user-content-how-to-find-unknown-or-forgotten-bank-accounts)
+- [Establishing the account value](#user-content-how-executors-establish-account-values)
+- [When a wider asset search may help](#user-content-when-additional-asset-search-assistance-is-useful)
 
 ## What happens when a bank is notified of a death?
 
@@ -37,6 +50,12 @@ At a glance:
 - **Ownership:** sole-account money normally belongs to the estate; establish the ownership of joint money, especially where Scottish law applies.
 
 For England, Citizens Advice explains that couples' joint-account money normally passes to the surviving partner without probate. A grant may still be needed for other estate assets. Do not assume that access to a joint account resolves every question about who owns the balance.
+
+## Who can access or close a deceased person's bank account?
+
+The executor named in a valid will, or the person entitled to become an administrator where there is no will, should establish their role with the bank. In England and Wales, an administrator is appointed through letters of administration when a grant is needed. Scotland and Northern Ireland have different procedures. A bank may let someone notify it of the death without giving that person authority to collect or close the account.
+
+**Next of kin and beneficiaries do not gain withdrawal authority simply through their relationship to the deceased.** They may also be an executor or administrator, but the bank must still accept the evidence required for that role. Do not use the deceased's card, PIN or online banking credentials as a substitute for its bereavement process.
 
 ## What happens to a joint account in Scotland?
 
@@ -69,17 +88,41 @@ Requirements vary, but prepare to provide:
 
 HSBC's document checklist is a useful example, but use the relevant bank's instructions. Ask which documents it needs to provide information and which it needs to release money. Confirm whether it accepts uploads, copies or originals before sending documents.
 
+## How do you close a deceased person's bank account?
+
+For a sole account, the person dealing with the estate should follow the bank's own sequence:
+
+1. Notify its bereavement team and ask it to confirm the accounts, regular payments and next steps.
+2. Provide the death evidence and identity documents it accepts; explain whether you are an executor or an entitled applicant for administration.
+3. Request written balances at the date of death and details of any overdraft or other amount owed.
+4. Ask whether it requires a grant of probate, letters of administration or Scottish confirmation, and complete its release or closure forms.
+5. Check where it will pay the balance once it has accepted the required authority, and record the closure and payment for the estate accounts.
+
+The bank may have different requirements for obtaining information, paying an approved expense, releasing a balance and finally closing an account. A joint account is usually updated for the surviving holder rather than closed as a deceased person's sole account; the ownership question may still need separate attention.
+
 ## Can funeral expenses be paid before probate?
 
 Often, a bank can consider paying a funeral bill from the deceased's account before a grant is issued. This is a specific bereavement arrangement, not general permission to withdraw money. The institution's policy and available funds matter. Citizens Advice describes this exception.
 
 For example, HSBC says it can arrange a funeral payment after receiving formal confirmation of death and a copy of the bill. Ask whether your bank will pay the funeral director directly, what paperwork it needs and whether it can cover the amount. Do not assume it will reimburse an expense you have already paid.
 
+## Can Inheritance Tax be paid from the deceased's account?
+
+Yes, where a bank, building society or investment provider participates in HMRC's Direct Payment Scheme, the personal representative can ask it to pay some or all of the Inheritance Tax due directly from an eligible deceased account. GOV.UK says this process can begin before probate or Scottish confirmation. It requires an Inheritance Tax payment reference and form IHT423 for each account used, alongside the applicable HMRC paperwork.
+
+Ask the institution whether it participates and what evidence it requires. This is a payment to HMRC through a defined process, not permission to withdraw or distribute the remaining account balance.
+
 ## What happens to standing orders and Direct Debits?
 
 Payments from a frozen sole account may stop. Direct Debits from a joint account that remains open generally continue. MoneyHelper's guidance on household bills after bereavement explains why payment arrangements may need updating.
 
 Make a list of regular payments and ask the bank what has stopped or will continue. Contact the relevant suppliers about essential bills, insurance and subscriptions. Stopping a payment instruction does not itself settle an outstanding bill or cancel a contract. For a mortgage, GOV.UK recommends asking the lender whether payments must continue while probate is being arranged.
+
+## What happens to overdrafts and other debts?
+
+Ask the bank for the balance at death, including any overdraft, and record it with the estate's other liabilities. A stopped Direct Debit does not extinguish an underlying debt. Individual debts are generally dealt with from the estate before beneficiaries receive the remainder; relatives are not automatically personally responsible merely because they are family. A surviving borrower may remain responsible for a joint debt or a guaranteed obligation, so check the account or credit agreement rather than assuming every liability is the same.
+
+If debts may exceed assets, seek appropriate debt or legal advice before distributing funds. Identifying a possible account is only one part of working out the estate's net position.
 
 ## How to find unknown or forgotten bank accounts
 
@@ -92,6 +135,8 @@ If you know the bank or building society, contact its bereavement team directly.
 ### Use free tracing for lost accounts
 
 My Lost Account provides a free tracing service for lost UK personal bank, building society and NS&I accounts. Supply as much identifying information as possible, including previous names, addresses and the date of death. It is not a search for every pension, investment, business account or overseas asset.
+
+Our [guide to tracing a lost bank account after death](/blog/lost-bank-account-after-death) explains when to use that route and what to do with a possible match.
 
 For a broader record-checking approach, our guide to [finding a deceased person's assets](/blog/find-assets-deceased-person) covers enquiries beyond bank accounts.
 
@@ -138,10 +183,12 @@ Keep a simple enquiry log: provider, account reference, sole or joint ownership,
 
 ## When additional asset-search assistance is useful
 
-Additional help may be useful when financial records are incomplete, there are clues to several providers, or an executor needs support organising enquiries. Consider direct bank enquiries and free tracing routes first, then identify what remains unresolved.
+Additional help may be useful when financial records are incomplete, several institutions remain unidentified, historic transactions point to unknown accounts, or a broader financial asset picture is needed. Contact known banks directly and use the free My Lost Account service for lost UK personal accounts where it fits; then record what remains unresolved.
 
-Estate Resolve offers structured financial asset searches for authorised estate representatives. Results depend on the agreed scope, information available and provider responses; a search cannot guarantee every account will be found or establish entitlement to funds. Our explanation of [how the search process works](/how-it-works) sets out the stages.
+Estate Resolve provides structured financial asset searches for authorised estate representatives. Its Authority to Act supports agreed search enquiries; it does not replace a bank's grant or release requirements. A search can help identify possible financial relationships, but it cannot guarantee every account will be found, establish ownership or entitlement, value an account, or release money. Our explanation of [how the search process works](/how-it-works) sets out the stages.
 
 If gaps remain in the estate's records, [explore Estate Resolve's financial asset-search services](/services) to understand the options and limitations before deciding whether assistance would help.
+
+[Start an Estate Search](/start-a-case)
 
 *This guide provides general information, not legal, financial or tax advice. Bank requirements and the law applicable to an estate can differ. Confirm arrangements with the relevant institution and obtain appropriate professional advice where ownership or authority is unclear.*
