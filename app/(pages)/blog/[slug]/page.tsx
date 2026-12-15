@@ -76,7 +76,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </section>
 
       <section className="py-16 md:py-20">
-        <div className="site-container max-w-3xl">
+        <div
+          className={
+            post.slug === "bank-account-when-someone-dies"
+              ? "site-container max-w-3xl bank-account-guide-shell"
+              : "site-container max-w-3xl"
+          }
+        >
           {post.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -100,11 +106,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           ) : null}
           <div
             className={
+              post.slug === "bank-account-when-someone-dies" ||
               post.slug === "lost-bank-account-after-death" ||
               post.slug === "documents-for-deceased-estate-search" ||
               post.slug === "premium-bonds-when-someone-dies" ||
               post.slug === "what-happens-during-deceased-estate-asset-search"
-                ? "article-content estate-search-cta"
+                ? `article-content estate-search-cta${post.slug === "bank-account-when-someone-dies" ? " bank-account-guide" : ""}`
                 : "article-content"
             }
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}

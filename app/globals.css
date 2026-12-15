@@ -285,3 +285,22 @@ button {
   width: 100%;
   height: auto;
 }
+
+.article-content.bank-account-guide [id^="user-content-"] {
+  scroll-margin-top: 6rem;
+}
+
+.bank-account-guide-shell {
+  max-width: 52rem;
+}
+
+@media (min-width: 768px) {
+  .article-content.bank-account-guide #user-content-in-this-guide + ul {
+    columns: 2;
+    column-gap: 2rem;
+  }
+
+  .article-content.bank-account-guide #user-content-in-this-guide + ul li {
+    break-inside: avoid;
+  }
+}
